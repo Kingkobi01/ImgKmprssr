@@ -1,0 +1,77 @@
+1. UI Overhaul (priority)
+   - Redesign the interface with a modern, responsive layout (mobile-first).
+   - Add drag-and-drop upload area, multi-file selection, and batch UI flows.
+   - Show clear size before/after, compression ratio, and a visual side-by-side preview.
+   - Add progress bars, per-file status, and friendly success/error messages.
+   - Provide theme support (light/dark) and accessibility improvements (ARIA, keyboard nav).
+
+2. Make upload handling secure
+   - Use `werkzeug.utils.secure_filename` to sanitize filenames.
+   - Verify uploaded files are valid images with Pillow (`Image.verify()`).
+   - Set `app.config['MAX_CONTENT_LENGTH']` to limit upload sizes.
+
+3. Fix cleanup scheduler bugs
+   - Use the correct upload folder config (`UPLOADED_PHOTOS_DEST`) in `cleanup_expired_files`.
+   - Store timestamps in filenames or a metadata store (DB) so expiry checks are reliable.
+
+4. Add configurable compression settings
+   - Allow users to choose quality (e.g., slider) and optionally preserve EXIF metadata.
+   - Expose defaults via environment variables (e.g., `IMG_QUALITY`, `PRESERVE_EXIF`).
+
+5. Support additional formats and conversion
+   - Add optional WebP output and format conversion (e.g., PNG→WebP) for better compression.
+   - Offer both lossless and lossy options.
+
+6. Improve filename handling and collisions
+   - Use unique filenames (timestamp + random token) to avoid collisions and preserve originals.
+   - Keep original and compressed filenames clearly linked.
+
+7. Batch uploads and bulk download
+   - Support uploading multiple images at once and compressing them in parallel or queue.
+   - Provide a zip download of compressed images.
+
+8. Background processing & scalability
+   - Offload compression to a task queue (Celery/RQ) for large jobs and async processing.
+   - Add progress/status endpoints or websockets for long-running jobs.
+
+9. Integrate native image optimizers
+   - Use tools like `jpegoptim`, `mozjpeg`, `pngquant`, or `zopfli` for improved compression.
+   - Provide an option to use these external optimizers for production deployments.
+
+10. Improve UX/UI (additional ideas)
+   - Show size before/after, compression ratio, and a visual diff preview.
+   - Add drag-and-drop, progress bars, and clearer success/error messages.
+
+11. Configuration, secrets, and environment
+    - Move `SECRET_KEY`, API keys, and settings to environment variables or a config file.
+    - Add a `.env` example and document setup steps in `README.md`.
+
+12. Security & hardening
+    - Add rate limiting (Flask-Limiter) to prevent abuse.
+    - Ensure proper CORS and CSRF protections where applicable.
+    - Run security scans and dependency updates regularly.
+
+13. Tests & CI
+    - Add unit tests for upload, compression, and scheduler logic.
+    - Add GitHub Actions for linting, testing, and dependency checks.
+
+14. Docker & deployment
+    - Provide a `Dockerfile` and `docker-compose.yml` for local and production deployment.
+    - Document recommended production configs (gunicorn, workers, storage options).
+
+15. Logging, monitoring & metrics
+    - Add structured logging and an endpoint for health checks.
+    - Expose basic metrics (requests, compression durations, error rates).
+
+16. Optional features
+    - Add an API (REST) so other services can submit images programmatically.
+    - Re-enable and wrap `image_desc.py` behind a feature flag to provide optional captions.
+    - Add user accounts or short-lived links for private uploads (if needed).
+
+17. Code quality & refactors
+    - Replace naive `filename.split('.')` usage to handle multi-dot filenames.
+    - Centralize configuration into a `config.py` and use `Flask` app factory pattern.
+
+18. Documentation
+    - Expand `README.md` with setup steps for virtualenv, Docker, and common issues (PEP668 message).
+    - Add a contributing guide and changelog for larger changes.
