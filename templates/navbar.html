@@ -1,28 +1,37 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="{{url_for('index')}}">ImgKmprssr&circledR;</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText"
-                aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarText">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="{{url_for('index')}}">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="{{url_for('about')}}">About</a>
-                </li>
-                <li class=" nav-item">
-                    <a class="nav-link" href="{{url_for('upload')}}">Compress your Image</a>
-                </li>
-                <!-- <li class="nav-item">
-                    <a class="nav-link" href="#">Login</a>
-                </li> -->
-            </ul>
-            <span class="navbar-text">
-                Welcome user
-            </span>
+<header class="bg-white dark:bg-slate-900 shadow">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+            <a href="{{url_for('index')}}" class="text-xl font-semibold text-slate-900 dark:text-white">ImgKmprssr®</a>
+            <nav class="hidden md:flex space-x-4 items-center">
+                <a href="{{url_for('index')}}" class="text-slate-700 hover:text-slate-900">Home</a>
+                <a href="{{url_for('about')}}" class="text-slate-700 hover:text-slate-900">About</a>
+                <a href="{{url_for('upload')}}"
+                   class="px-3 py-1 rounded-md bg-sky-600 text-white hover:bg-sky-500">Compress</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="nav-toggle"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-slate-700 hover:bg-slate-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
     </div>
-</nav>
+    <div id="mobile-menu" class="hidden md:hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+            <a href="{{url_for('index')}}" class="block px-3 py-2 rounded-md text-base font-medium">Home</a>
+            <a href="{{url_for('about')}}" class="block px-3 py-2 rounded-md text-base font-medium">About</a>
+            <a href="{{url_for('upload')}}"
+               class="block px-3 py-2 rounded-md text-base font-medium bg-sky-600 text-white">Compress</a>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('nav-toggle');
+        const menu = document.getElementById('mobile-menu');
+        if (btn) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    </script>
+</header>
